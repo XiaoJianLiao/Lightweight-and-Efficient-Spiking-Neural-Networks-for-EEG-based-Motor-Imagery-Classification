@@ -59,7 +59,7 @@ print("All predictions generated.")
 
 # --- 2. Calculate Accuracies for all models ---
 accuracy_results = {}
-class_names = ['Rest', 'Elbow', 'Hand'] # Corresponds to labels 0, 1, 2
+class_names = ['Rest', 'Hand', 'Elbow'] # Corresponds to labels 0, 1, 2
 
 for model_name, predictions in all_model_predictions.items():
     overall_acc = accuracy_score(true_labels_np, predictions)
@@ -76,7 +76,7 @@ for model_name, predictions in all_model_predictions.items():
 
 # --- 3. Plot Confusion Matrices and Print Descriptions ---
 print("\n--- Confusion Matrices and Descriptions ---")
-class_names_display = ['Rest', 'Elbow', 'Hand'] # For display purposes in CM
+class_names_display = ['Rest', 'Hand', 'Elbow'] # For display purposes in CM
 figure_counter = 1
 
 try:
@@ -184,10 +184,10 @@ for model_name_key in accuracy_results:
     overall_str = f"{accuracy_results[model_name_key]['Overall']*100:.2f}%"
     rest_acc_val = accuracy_results[model_name_key][class_names[0]]
     rest_str = f"{rest_acc_val*100:.2f}%" if not np.isnan(rest_acc_val) else "N/A"
-    elbow_acc_val = accuracy_results[model_name_key][class_names[1]]
-    elbow_str = f"{elbow_acc_val*100:.2f}%" if not np.isnan(elbow_acc_val) else "N/A"
-    hand_acc_val = accuracy_results[model_name_key][class_names[2]]
+    hand_acc_val = accuracy_results[model_name_key][class_names[1]]
     hand_str = f"{hand_acc_val*100:.2f}%" if not np.isnan(hand_acc_val) else "N/A"
-    row = f"| {model_name_key:<17} | {overall_str:<15} | {rest_str:<12} | {elbow_str:<12} | {hand_str:<12} |"
+    elbow_acc_val = accuracy_results[model_name_key][class_names[2]]
+    elbow_str = f"{elbow_acc_val*100:.2f}%" if not np.isnan(elbow_acc_val) else "N/A"
+    row = f"| {model_name_key:<17} | {overall_str:<15} | {rest_str:<12} | {hand_str:<12} | {elbow_str:<12} |"
     print(row)
 

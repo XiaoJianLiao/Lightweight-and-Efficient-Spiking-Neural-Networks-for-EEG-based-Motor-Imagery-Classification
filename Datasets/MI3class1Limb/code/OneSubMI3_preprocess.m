@@ -142,7 +142,7 @@ for NumFiles = 3:TotFiles % Iterating on the files the first two are "." and "..
         trial_samples = round(trial_duration * sampling_rate);
 
         % For the MI-2 dataset:
-        % We'll use: 0 = rest, 1 = elbow, 2 = hand
+        % We'll use: 0 = rest, 1 = hand, 2 = elbow
         is_rest_session = contains(NameFile, '-rest_');
         is_mi_session = contains(NameFile, '-motorimagery_');
         if is_mi_session
@@ -175,16 +175,8 @@ for NumFiles = 3:TotFiles % Iterating on the files the first two are "." and "..
                     event_type = str2double(EEG.event(event_idx).type);
                 end
 
-                % Map the event types to our label convention
-                % According to paper: 1 = hand, 2 = elbow
-                % We want: 0 = rest, 1 = elbow, 2 = hand
-                if event_type == 1
-                    label = 2;  % Hand
-                elseif event_type == 2
-                    label = 1;  % Elbow
-                else
-                    label = -1; % Invalid
-                end
+                % Labels keep the event codes of the dataset:
+                % 0 = rest, 1 = hand, 2 = elbow
 
                 % Extract data segment (4s from target onset)
                 start_sample = round(event_pos);
@@ -249,6 +241,6 @@ save(subject_file, 'all_data', 'all_label');
 
 % Display class distribution
 num_rest = sum(all_label == 0);
-num_elbow = sum(all_label == 1);
-num_hand = sum(all_label == 2);
-fprintf('Class distribution: Rest: %d, Elbow: %d, Hand: %d\n', num_rest, num_elbow, num_hand);
+num_hand = sum(all_label == 1);
+num_elbow = sum(all_label == 2);
+fprintf('Class distribution: Rest: %d, Hand: %d, Elbow: %d\n', num_rest, num_hand, num_elbow);
