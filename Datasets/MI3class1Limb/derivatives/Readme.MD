@@ -15,8 +15,8 @@
 - **Time Points per Trial**: ~360 (4 seconds at 90Hz sampling rate)
 - **Classes**:
   - 0: Rest state
-  - 1: Elbow movement imagery
-  - 2: Hand movement imagery
+  - 1: Hand movement imagery
+  - 2: Elbow movement imagery
 
 ### Preprocessing Applied
 - Common Average Reference (CAR)
@@ -54,7 +54,7 @@ test_loader = data_loader(test_data, test_label, batch=batch_size, shuffle=False
 ## Recommended ANN Model Configuration
 
 - **Input Shape**: [1, channels, time_points] (1 is for batch dimension)
-- **Output Shape**: 3 classes (for Rest, Elbow, Hand)
+- **Output Shape**: 3 classes (for Rest, Hand, Elbow)
 - **Suggested Architecture**: Temporal-Spatial CNN (like LENet in your script)
   - Temporal convolutions for feature extraction across time
   - Spatial convolutions for relationships between channels
